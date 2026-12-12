@@ -8,11 +8,15 @@
 #
 # Song does not define __eq__, so `==` compares identity (is it the same
 # object?). That way two different songs that share a title are never mixed up.
+#
+# song_id is a unique number given by MusicCatalog when the song is loaded.
+# The max-heap's position map uses it as its key.
 # =============================================================================
 
 
 class Song:
-    def __init__(self, title, artist, album, duration_seconds, play_count=0):
+    def __init__(self, title, artist, album, duration_seconds, play_count=0, song_id=None):
+        self.song_id = song_id
         self.title = title
         self.artist = artist
         self.album = album

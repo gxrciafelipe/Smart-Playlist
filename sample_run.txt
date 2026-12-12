@@ -1,251 +1,223 @@
 Loaded 49 songs into the catalog hash tables.
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
-Choose an option: 2
-Artist to search: queen
-  1. Bohemian Rhapsody - Queen (5:55)  [album: A Night at the Opera, plays: 42]
-  2. Don't Stop Me Now - Queen (3:29)  [album: Jazz, plays: 31]
-  3. Under Pressure - Queen (4:08)  [album: Hot Space, plays: 18]
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
+Choose an option: 10
+How many songs? 5
+Top 5 most played:
+   1.  45 plays  Blinding Lights - The Weeknd
+   2.  42 plays  Bohemian Rhapsody - Queen
+   3.  40 plays  Shape of You - Ed Sheeran
+   4.  39 plays  Anti-Hero - Taylor Swift
+   5.  38 plays  Billie Jean - Michael Jackson
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
 Choose an option: 1
-Title to search: hello
-  1. Hello - Adele (4:55)  [album: 25, plays: 30]
-  2. Hello - Lionel Richie (4:11)  [album: Can't Slow Down, plays: 12]
+Title to search: bohemian
+  No exact match. Songs containing 'bohemian':
+   1. Bohemian Rhapsody - Queen (5:55)  [album: A Night at the Opera, plays: 42]
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
+Choose an option: 2
+Artist to search: adele
+   1. Hello - Adele (4:55)  [album: 25, plays: 30]
+   2. Rolling in the Deep - Adele (3:48)  [album: 21, plays: 35]
+   3. Someone Like You - Adele (4:45)  [album: 21, plays: 19]
+
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
 Choose an option: 3
-Song title: Bohemian Rhapsody
-  Added to end of queue: Bohemian Rhapsody - Queen (5:55)
+Song title: Billie Jean
+  Added to end of queue: Billie Jean - Michael Jackson (4:54)
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
 Choose an option: 3
 Song title: hello
-  2 songs are titled 'hello':
-  1. Hello - Adele (4:55)  [album: 25, plays: 30]
-  2. Hello - Lionel Richie (4:11)  [album: Can't Slow Down, plays: 12]
-Pick a number: 2
-  Added to end of queue: Hello - Lionel Richie (4:11)
+   1. Hello - Adele (4:55)  [album: 25, plays: 30]
+   2. Hello - Lionel Richie (4:11)  [album: Can't Slow Down, plays: 12]
+Pick a number: 1
+  Added to end of queue: Hello - Adele (4:55)
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
-Choose an option: 3
-Song title: Blinding Lights
-  Added to end of queue: Blinding Lights - The Weeknd (3:20)
-
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
-Choose an option: 6
-  Now playing: Bohemian Rhapsody - Queen (5:55)  (plays: 43)
-
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
-Choose an option: 6
-  Now playing: Hello - Lionel Richie (4:11)  (plays: 13)
-
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
 Choose an option: 4
 Song title: Mr. Brightside
   Will play next: Mr. Brightside - The Killers (3:42)
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
 Choose an option: 5
-Queue (4 songs):
-      1. Bohemian Rhapsody - Queen (5:55)
-  ->  2. Hello - Lionel Richie (4:11)
-      3. Mr. Brightside - The Killers (3:42)
-      4. Blinding Lights - The Weeknd (3:20)
+Queue (3 songs):
+      1. Mr. Brightside - The Killers (3:42)
+      2. Billie Jean - Michael Jackson (4:54)
+      3. Hello - Adele (4:55)
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
 Choose an option: 6
   Now playing: Mr. Brightside - The Killers (3:42)  (plays: 37)
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
+Choose an option: 6
+  Now playing: Billie Jean - Michael Jackson (4:54)  (plays: 39)
+
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
+Choose an option: 6
+  Now playing: Hello - Adele (4:55)  (plays: 31)
+
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
 Choose an option: 7
-  Now playing: Hello - Lionel Richie (4:11)  (plays: 14)
+  Now playing: Billie Jean - Michael Jackson (4:54)  (plays: 40)
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
+Choose an option: 7
+  Now playing: Mr. Brightside - The Killers (3:42)  (plays: 38)
+
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
+Choose an option: 6
+  Now playing: Billie Jean - Michael Jackson (4:54)  (plays: 41)
+
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
 Choose an option: 8
-      1. Bohemian Rhapsody - Queen (5:55)
-  ->  2. Hello - Lionel Richie (4:11)
-      3. Mr. Brightside - The Killers (3:42)
-      4. Blinding Lights - The Weeknd (3:20)
+      1. Mr. Brightside - The Killers (3:42)
+  ->  2. Billie Jean - Michael Jackson (4:54)
+      3. Hello - Adele (4:55)
 Position to remove: 2
-  Removed: Hello - Lionel Richie (4:11)
+  Removed the song that was playing: Billie Jean - Michael Jackson (4:54)
+  Next track will play: Hello - Adele (4:55)
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
-Choose an option: 5
-Queue (3 songs):
-  ->  1. Bohemian Rhapsody - Queen (5:55)
-      2. Mr. Brightside - The Killers (3:42)
-      3. Blinding Lights - The Weeknd (3:20)
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
+Choose an option: 10
+How many songs? 5
+Top 5 most played:
+   1.  45 plays  Blinding Lights - The Weeknd
+   2.  42 plays  Bohemian Rhapsody - Queen
+   3.  41 plays  Billie Jean - Michael Jackson
+   4.  40 plays  Shape of You - Ed Sheeran
+   5.  39 plays  Anti-Hero - Taylor Swift
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
-Choose an option: 9
-  Now playing: Bohemian Rhapsody - Queen (5:55)
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
+Choose an option: 11
+  Songs in catalog: 49
+  Title hash table: 48 keys, 95 buckets, load factor 0.51, longest chain 3
+  Artist hash table: 28 keys, 47 buckets, load factor 0.60, longest chain 3
+  Max-heap: 49 songs, top = Blinding Lights (45 plays)
+  Queue: 2 songs
 
-========== SMART PLAYLIST ==========
- 1. Search by title
- 2. Search by artist
- 3. Add song to end of queue
- 4. Play next (after current song)
- 5. Show queue
- 6. Next track
- 7. Previous track
- 8. Remove song from queue
- 9. Now playing
- 0. Quit
-====================================
+=========== SMART PLAYLIST ===========
+ 1. Search by title      7. Previous track
+ 2. Search by artist     8. Remove from queue
+ 3. Add to end of queue  9. Now playing
+ 4. Play next           10. Top N most played
+ 5. Show queue          11. Catalog stats
+ 6. Next track           0. Quit
+======================================
 Choose an option: 0
 Goodbye!

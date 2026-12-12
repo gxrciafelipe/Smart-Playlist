@@ -2,7 +2,7 @@
 # DoublyLinkedList.py
 # DATA STRUCTURE: DOUBLY LINKED LIST (implements ListADT)
 #
-# Additions for this project:
+# Follows the textbook's DoublyLinkedList. Additions for this project:
 #   - self.length is kept up to date, so get_length() is O(1) instead of O(n).
 #   - sort() is implemented (the ADT requires it) using insertion sort.
 #   - __iter__ and nodes() let other code loop over the list with `for`.

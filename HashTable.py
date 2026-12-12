@@ -110,6 +110,27 @@ class HashTable(MapADT):
                 yield node.key
                 node = node.next
 
+    # Returns every value (in no particular order). O(n + capacity)
+    def values(self):
+        for head in self.buckets:
+            node = head
+            while node != None:
+                yield node.value
+                node = node.next
+
+    # Length of the longest collision chain (shown in the catalog stats).
+    # A short longest chain means lookups really are close to O(1).
+    def longest_chain(self):
+        longest = 0
+        for head in self.buckets:
+            length = 0
+            node = head
+            while node != None:
+                length += 1
+                node = node.next
+            longest = max(longest, length)
+        return longest
+
     # Grow the bucket array and re-insert every pair into its new bucket
     def _resize(self, new_capacity):
         old_buckets = self.buckets

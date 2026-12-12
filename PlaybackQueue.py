@@ -11,15 +11,26 @@
 #     of by value matters because the same song can be queued twice.
 #
 # Songs are compared by identity (the same Song object), never by title.
+#
+# on_play is an optional function called every time a song is played.
+# main.py passes the max-heap's increase_key, so the most-played ranking
+# updates the moment a play count goes up.
 # =============================================================================
 from DoublyLinkedList import DoublyLinkedList
 from DoublyLinkedNode import DoublyLinkedNode
 
 
 class PlaybackQueue(DoublyLinkedList):
-    def __init__(self):
+    def __init__(self, on_play=None):
         super().__init__()
         self.current = None   # node that is playing now (None = nothing yet)
+        self.on_play = on_play
+
+    # Count one play and tell the ranking about it
+    def _play(self, song):
+        song.play()
+        if self.on_play != None:
+            self.on_play(song)
 
     # Add a song to the end of the queue. O(1)
     def add(self, song):
@@ -44,7 +55,7 @@ class PlaybackQueue(DoublyLinkedList):
             return None                       # already on the last song
         else:
             self.current = self.current.next
-        self.current.data.play()
+        self._play(self.current.data)
         return self.current.data
 
     # Move back one song and play it. Returns the song, or None at the start.
@@ -52,14 +63,22 @@ class PlaybackQueue(DoublyLinkedList):
         if self.current == None or self.current.previous == None:
             return None
         self.current = self.current.previous
-        self.current.data.play()
+        self._play(self.current.data)
         return self.current.data
 
     def now_playing(self):
         return self.current.data if self.current != None else None
 
+    # The song that "Next track" would play, without playing it
+    def up_next(self):
+        if self.current == None:
+            return self.head.data if self.head != None else None
+        return self.current.next.data if self.current.next != None else None
+
     # Remove the song at a 1-based position in the queue.
     # Returns the removed song, or None if the position is out of range.
+    # If the removed song was playing, playback stops on the song before it,
+    # so "Next track" plays the song that came after the removed one.
     def remove_at(self, position):
         if position < 1 or position > self.length:
             return None

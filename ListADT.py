@@ -1,6 +1,11 @@
 # =============================================================================
 # ListADT.py
 # Abstract data type for a LIST.
+#
+# Based on the textbook's ListADT, with two changes:
+#   1. Every method now takes `self` (the textbook version left it out).
+#   2. The class uses Python's abc module, so any subclass that forgets to
+#      implement one of these methods raises an error as soon as it is created.
 # =============================================================================
 from abc import ABC, abstractmethod
 

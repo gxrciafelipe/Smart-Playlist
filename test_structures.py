@@ -3,18 +3,25 @@
 # Unit tests for each data structure. Run with:  python -m unittest -v
 # =============================================================================
 import os
+import random
+import tempfile
 import unittest
 
 from DoublyLinkedList import DoublyLinkedList
 from HashTable import HashTable
 from ListADT import ListADT
+from MaxHeap import MaxHeap
 from MusicCatalog import MusicCatalog
 from PlaybackQueue import PlaybackQueue
+from PriorityQueueADT import PriorityQueueADT
 from Song import Song
 
+_next_id = [0]
 
-def song(title, artist="Artist"):
-    return Song(title, artist, "Album", 200)
+
+def song(title, artist="Artist", plays=0):
+    _next_id[0] += 1
+    return Song(title, artist, "Album", 200, plays, song_id=_next_id[0])
 
 
 class TestDoublyLinkedList(unittest.TestCase):
@@ -191,6 +198,155 @@ class TestPlaybackQueue(unittest.TestCase):
         self.assertIs(self.queue.remove_at(4), self.a)
         self.assertEqual([s.title for s in self.queue], ["A", "B", "C"])
         self.assertIsNone(self.queue.remove_at(9))
+
+    def test_up_next(self):
+        self.assertIs(self.queue.up_next(), self.a)
+        self.queue.next_track()
+        self.assertIs(self.queue.up_next(), self.b)
+        self.queue.next_track()
+        self.queue.next_track()
+        self.assertIsNone(self.queue.up_next())
+
+    def test_on_play_callback(self):
+        played = []
+        queue = PlaybackQueue(on_play=played.append)
+        queue.add(self.a)
+        queue.add(self.b)
+        queue.next_track()
+        queue.next_track()
+        queue.previous_track()
+        self.assertEqual(played, [self.a, self.b, self.a])
+
+
+class TestMaxHeap(unittest.TestCase):
+    def test_adt_cannot_be_created(self):
+        with self.assertRaises(TypeError):
+            PriorityQueueADT()
+
+    def test_extracts_in_play_count_order(self):
+        heap = MaxHeap()
+        counts = [5, 1, 9, 3, 7, 2, 8]
+        for n in counts:
+            heap.insert(song(f"S{n}", plays=n))
+            self.assertTrue(heap.is_valid())
+        self.assertEqual(heap.peek_max().play_count, 9)
+        out = []
+        while not heap.is_empty():
+            out.append(heap.extract_max().play_count)
+            self.assertTrue(heap.is_valid())
+        self.assertEqual(out, sorted(counts, reverse=True))
+        self.assertIsNone(heap.extract_max())
+        self.assertIsNone(heap.peek_max())
+
+    def test_build_from_matches_inserts(self):
+        rng = random.Random(1)
+        songs = [song(f"T{i}", plays=rng.randint(0, 50)) for i in range(200)]
+        heap = MaxHeap()
+        heap.build_from(songs)
+        self.assertTrue(heap.is_valid())
+        self.assertEqual(heap.get_size(), 200)
+        top = [s.play_count for s in heap.top_n(10)]
+        self.assertEqual(top, sorted((s.play_count for s in songs), reverse=True)[:10])
+
+    def test_increase_key_moves_song_up(self):
+        low, mid, high = song("Low", plays=1), song("Mid", plays=5), song("High", plays=10)
+        heap = MaxHeap()
+        heap.build_from([low, mid, high])
+        for _ in range(12):                     # Low is played 12 times
+            low.play()
+            heap.increase_key(low)
+            self.assertTrue(heap.is_valid())
+        self.assertIs(heap.peek_max(), low)
+        self.assertEqual(heap.get_size(), 3)
+
+    def test_ties_are_alphabetical(self):
+        heap = MaxHeap()
+        heap.build_from([song("Bravo", plays=4), song("Alpha", plays=4), song("Charlie", plays=4)])
+        self.assertEqual([s.title for s in heap.top_n(3)], ["Alpha", "Bravo", "Charlie"])
+
+    def test_top_n_leaves_heap_unchanged(self):
+        heap = MaxHeap()
+        heap.build_from([song(f"U{i}", plays=i) for i in range(20)])
+        first = [s.title for s in heap.top_n(5)]
+        self.assertEqual(heap.get_size(), 20)
+        self.assertTrue(heap.is_valid())
+        self.assertEqual([s.title for s in heap.top_n(5)], first)
+        self.assertEqual(heap.top_n(100).get_length(), 20)   # asks for more than exist
+
+    def test_random_plays_stay_valid(self):
+        rng = random.Random(7)
+        songs = [song(f"R{i}", plays=rng.randint(0, 20)) for i in range(100)]
+        heap = MaxHeap()
+        heap.build_from(songs)
+        for _ in range(500):
+            s = rng.choice(songs)
+            s.play()
+            heap.increase_key(s)
+        self.assertTrue(heap.is_valid())
+        best = max(songs, key=lambda s: (s.play_count, [-ord(c) for c in s.title.lower()]))
+        self.assertEqual(heap.peek_max().play_count, best.play_count)
+
+    def test_queue_updates_heap(self):
+        a, b = song("A", plays=0), song("B", plays=3)
+        heap = MaxHeap()
+        heap.build_from([a, b])
+        queue = PlaybackQueue(on_play=heap.increase_key)
+        queue.add(a)
+        queue.add(a)
+        for _ in range(4):
+            queue.next_track()
+            queue.previous_track()      # the first one is at the start: no play
+        self.assertEqual(a.play_count, 7)
+        self.assertIs(heap.peek_max(), a)
+        self.assertTrue(heap.is_valid())
+
+
+class TestCatalogExtras(unittest.TestCase):
+    def setUp(self):
+        self.catalog = MusicCatalog()
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "songs.csv")
+        self.catalog.load_csv(path)
+
+    def test_partial_search(self):
+        titles = [s.title for s in self.catalog.search_partial("bohemian")]
+        self.assertEqual(titles, ["Bohemian Rhapsody"])
+        by_artist = [s.title for s in self.catalog.search_partial("swift")]
+        self.assertEqual(len(by_artist), 3)
+        self.assertTrue(self.catalog.search_partial("").is_empty())
+
+    def test_all_songs_once_with_unique_ids(self):
+        ids = [s.song_id for s in self.catalog.all_songs()]
+        self.assertEqual(len(ids), 49)
+        self.assertEqual(len(set(ids)), 49)
+
+    def _load_text(self, text):
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False,
+                                         encoding="utf-8") as f:
+            f.write(text)
+            path = f.name
+        try:
+            catalog = MusicCatalog()
+            return catalog, catalog.load_csv(path)
+        finally:
+            os.remove(path)
+
+    def test_bad_rows_are_skipped(self):
+        catalog, count = self._load_text(
+            "title,artist,album,duration_seconds,play_count\n"
+            "Good Song,Band,Album,200,3\n"
+            ",No Title,Album,200,3\n"
+            "Bad Number,Band,Album,abc,3\n"
+            "Negative,Band,Album,200,-1\n")
+        self.assertEqual(count, 1)
+        self.assertEqual(catalog.skipped_rows.get_length(), 3)
+
+    def test_missing_column_raises(self):
+        with self.assertRaises(ValueError):
+            self._load_text("title,artist\nA,B\n")
+
+    def test_missing_file_raises(self):
+        with self.assertRaises(FileNotFoundError):
+            MusicCatalog().load_csv("does_not_exist.csv")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,15 @@
+Catalog of 20,000 songs (times are averages per operation)
+
+Find by title     hash table:       0.8 us   list scan:     360.5 us   (429x faster)
+Ranking update    max-heap:         1.1 us   re-sort:      1210.2 us   (1,065x faster)
+Top 10 report     max-heap:       174.9 us   sort all:     1249.2 us   (7.1x faster)
+Build ranking     heapify:         62.6 ms   n inserts:      87.8 ms   (1.4x faster)
+Play next         linked list:     1.08 us   list insert:    5.18 us   (4.8x faster)
+
+Catalog of 100,000 songs (times are averages per operation)
+
+Find by title     hash table:       1.6 us   list scan:    2359.1 us   (1,502x faster)
+Ranking update    max-heap:         1.6 us   re-sort:      7924.7 us   (4,923x faster)
+Top 10 report     max-heap:      1390.8 us   sort all:     7285.9 us   (5.2x faster)
+Build ranking     heapify:        382.2 ms   n inserts:     456.7 ms   (1.2x faster)
+Play next         linked list:     0.26 us   list insert:   15.39 us   (60.0x faster)

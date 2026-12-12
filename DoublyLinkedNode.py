@@ -1,6 +1,6 @@
 # =============================================================================
 # DoublyLinkedNode.py
-# One node of a DOUBLY LINKED LIST.
+# One node of a DOUBLY LINKED LIST (same as the textbook).
 # Each node holds a piece of data plus links to the node before and after it.
 # =============================================================================
 
