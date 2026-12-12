@@ -15,9 +15,12 @@
 #   search_partial ("bohemian" finds "Bohemian Rhapsody") ... O(n): a hash
 #       table cannot answer "contains this text", so every title is checked.
 #   load_csv ..................................... O(n) for n rows
+#   save_csv ..................................... O(n log n): sorts songs
+#                                                  back into file order
 # A plain list of songs would make EVERY search O(n).
 # =============================================================================
 import csv
+import os
 
 from DoublyLinkedList import DoublyLinkedList
 from HashTable import HashTable
@@ -111,3 +114,19 @@ class MusicCatalog:
                 self.add_song(Song(title, artist, (row["album"] or "").strip(),
                                    duration, plays))
         return self.song_count
+
+    # Write every song, with its current play count, back to a CSV file.
+    # The hash tables hold songs in no particular order, so they are sorted
+    # by song_id to keep the file in its original order.
+    # Writes a temporary file first and then swaps it in, so a crash while
+    # saving cannot leave a half-written catalog. Returns the songs written.
+    def save_csv(self, path):
+        songs = sorted(self.all_songs(), key=lambda s: s.song_id)
+        temp_path = path + ".tmp"
+        with open(temp_path, "w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file, lineterminator="\n")  # keep the file's \n endings
+            writer.writerow(REQUIRED_COLUMNS)
+            for s in songs:
+                writer.writerow([s.title, s.artist, s.album, s.duration_seconds, s.play_count])
+        os.replace(temp_path, path)
+        return len(songs)

@@ -5,10 +5,12 @@
 #   MusicCatalog  -> two HASH TABLES (search by title / by artist)
 #   PlaybackQueue -> DOUBLY LINKED LIST (queue, next / previous track)
 #   MaxHeap       -> BINARY MAX-HEAP (most-played songs)
+#   LinkedStack   -> STACK (recently played history)
 #
 # How the pieces connect: every Song object is created once and shared.
-# Playing a song from the queue raises its play count and calls
-# ranking.increase_key(song), so the heap is always up to date.
+# Playing a song from the queue raises its play count and calls on_play(),
+# which updates the heap ranking and pushes the song onto the history stack.
+# Play counts can be saved back to the CSV file (option 14, or when quitting).
 #
 # Run:  python main.py            (uses songs.csv in this folder)
 #       python main.py other.csv  (uses another catalog file)
@@ -16,19 +18,22 @@
 import os
 import sys
 
+from LinkedStack import LinkedStack
 from MaxHeap import MaxHeap
 from MusicCatalog import MusicCatalog
 from PlaybackQueue import PlaybackQueue
 
 MENU = """
-=========== SMART PLAYLIST ===========
- 1. Search by title      7. Previous track
- 2. Search by artist     8. Remove from queue
- 3. Add to end of queue  9. Now playing
- 4. Play next           10. Top N most played
- 5. Show queue          11. Catalog stats
- 6. Next track           0. Quit
-======================================"""
+============== SMART PLAYLIST ==============
+ 1. Search by title      8. Remove from queue
+ 2. Search by artist     9. Now playing
+ 3. Add to queue        10. Top N most played
+ 4. Play next           11. Catalog stats
+ 5. Show queue          12. Recently played
+ 6. Next track          13. Shuffle on/off
+ 7. Previous track      14. Save play counts
+                         0. Quit
+============================================"""
 
 
 def ask(prompt):
@@ -89,6 +94,19 @@ def choose_song(catalog):
     return None
 
 
+def save(catalog, csv_path, state):
+    try:
+        count = catalog.save_csv(csv_path)
+    except OSError as error:
+        print(f"  Could not save: {error}")
+        return
+    state["unsaved_plays"] = 0
+    print(f"  Saved play counts for {count} songs to {os.path.basename(csv_path)}.")
+    if not catalog.skipped_rows.is_empty():
+        print(f"  Note: {catalog.skipped_rows.get_length()} bad row(s) skipped at load "
+              "were not written back.")
+
+
 def show_stats(catalog, ranking, queue):
     print(f"  Songs in catalog: {catalog.song_count}")
     for name, table in [("Title", catalog.title_index), ("Artist", catalog.artist_index)]:
@@ -122,13 +140,27 @@ def main():
     ranking = MaxHeap()
     ranking.build_from(catalog.all_songs())
 
-    # ---- DOUBLY LINKED LIST: the playback queue, wired to the heap ----
-    queue = PlaybackQueue(on_play=ranking.increase_key)
+    # ---- STACK: recently played history (newest on top) ----
+    history = LinkedStack()
+    state = {"unsaved_plays": 0}
+
+    # Runs every time the queue plays a song
+    def on_play(song):
+        ranking.increase_key(song)    # heap: O(log n)
+        history.push(song)            # stack: O(1)
+        state["unsaved_plays"] += 1
+
+    # ---- DOUBLY LINKED LIST: the playback queue, wired to on_play ----
+    queue = PlaybackQueue(on_play=on_play)
 
     while True:
         print(MENU)
         choice = ask("Choose an option: ")
         if choice is None or choice == "0":
+            if state["unsaved_plays"] > 0 and choice is not None:
+                answer = ask(f"Save {state['unsaved_plays']} new play(s) before quitting? (y/n): ")
+                if answer and answer.lower().startswith("y"):
+                    save(catalog, csv_path, state)
             print("Goodbye!")
             break
 
@@ -152,7 +184,8 @@ def main():
             song = choose_song(catalog)
             if song:
                 queue.add(song)
-                print(f"  Added to end of queue: {song}")
+                where = "a random upcoming spot" if queue.shuffle_on else "end of queue"
+                print(f"  Added to {where}: {song}")
 
         elif choice == "4":
             song = choose_song(catalog)
@@ -161,7 +194,8 @@ def main():
                 print(f"  Will play next: {song}")
 
         elif choice == "5":
-            print(f"Queue ({queue.get_length()} songs):")
+            mode = ", shuffle on" if queue.shuffle_on else ""
+            print(f"Queue ({queue.get_length()} songs{mode}):")
             queue.display()
 
         elif choice == "6":
@@ -216,6 +250,28 @@ def main():
 
         elif choice == "11":
             show_stats(catalog, ranking, queue)
+            print(f"  History stack: {history.get_size()} plays this session")
+
+        elif choice == "12":
+            if history.is_empty():
+                print("  Nothing played yet this session.")
+                continue
+            print(f"Recently played (newest first, {history.get_size()} plays this session):")
+            number = 1
+            for song in history.items_from_top(10):
+                print(f"  {number:>2}. {song.title} - {song.artist}")
+                number += 1
+
+        elif choice == "13":
+            queue.set_shuffle(not queue.shuffle_on)
+            if queue.shuffle_on:
+                print(f"  Shuffle ON: {queue.count_upcoming()} upcoming song(s) shuffled. "
+                      "New songs will go to a random spot.")
+            else:
+                print("  Shuffle OFF: the queue keeps its current order.")
+
+        elif choice == "14":
+            save(catalog, csv_path, state)
 
         else:
             print("  Please choose a number from the menu.")

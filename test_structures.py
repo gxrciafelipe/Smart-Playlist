@@ -9,8 +9,10 @@ import unittest
 
 from DoublyLinkedList import DoublyLinkedList
 from HashTable import HashTable
+from LinkedStack import LinkedStack
 from ListADT import ListADT
 from MaxHeap import MaxHeap
+from StackADT import StackADT
 from MusicCatalog import MusicCatalog
 from PlaybackQueue import PlaybackQueue
 from PriorityQueueADT import PriorityQueueADT
@@ -347,6 +349,123 @@ class TestCatalogExtras(unittest.TestCase):
     def test_missing_file_raises(self):
         with self.assertRaises(FileNotFoundError):
             MusicCatalog().load_csv("does_not_exist.csv")
+
+    def test_save_and_reload_keeps_counts_and_order(self):
+        yellow = self.catalog.search_by_title("Yellow").head.data
+        yellow.play()
+        yellow.play()
+        folder = tempfile.mkdtemp()
+        path = os.path.join(folder, "saved.csv")
+        try:
+            self.assertEqual(self.catalog.save_csv(path), 49)
+            self.assertFalse(os.path.exists(path + ".tmp"))
+            reloaded = MusicCatalog()
+            self.assertEqual(reloaded.load_csv(path), 49)
+            self.assertEqual(reloaded.search_by_title("Yellow").head.data.play_count,
+                             yellow.play_count)
+            hello = [s.artist for s in reloaded.search_by_title("Hello")]
+            self.assertEqual(sorted(hello), ["Adele", "Lionel Richie"])
+            with open(path, encoding="utf-8") as f:
+                lines = f.read().splitlines()
+            original = os.path.join(os.path.dirname(os.path.abspath(__file__)), "songs.csv")
+            with open(original, encoding="utf-8") as f:
+                original_lines = f.read().splitlines()
+            # Same songs in the same order; only Yellow's count changed
+            self.assertEqual(len(lines), len(original_lines))
+            self.assertEqual([l.split(",")[0] for l in lines[:5]],
+                             [l.split(",")[0] for l in original_lines[:5]])
+        finally:
+            for name in os.listdir(folder):
+                os.remove(os.path.join(folder, name))
+            os.rmdir(folder)
+
+
+class TestLinkedStack(unittest.TestCase):
+    def test_adt_cannot_be_created(self):
+        with self.assertRaises(TypeError):
+            StackADT()
+
+    def test_last_in_first_out(self):
+        stack = LinkedStack()
+        self.assertTrue(stack.is_empty())
+        self.assertIsNone(stack.pop())
+        self.assertIsNone(stack.peek())
+        for n in [1, 2, 3]:
+            stack.push(n)
+        self.assertEqual(stack.get_size(), 3)
+        self.assertEqual(stack.peek(), 3)
+        self.assertEqual(list(stack.items_from_top(2)), [3, 2])
+        self.assertEqual(stack.get_size(), 3)          # looking does not pop
+        self.assertEqual([stack.pop(), stack.pop(), stack.pop()], [3, 2, 1])
+        self.assertTrue(stack.is_empty())
+
+    def test_items_from_top_more_than_size(self):
+        stack = LinkedStack()
+        stack.push("a")
+        self.assertEqual(list(stack.items_from_top(10)), ["a"])
+
+
+class TestShuffle(unittest.TestCase):
+    def make_queue(self, seed=3):
+        songs = [song(f"Q{i}") for i in range(10)]
+        queue = PlaybackQueue(rng=random.Random(seed))
+        for s in songs:
+            queue.add(s)
+        return queue, songs
+
+    def test_shuffle_only_moves_upcoming_songs(self):
+        queue, songs = self.make_queue()
+        queue.next_track()
+        queue.next_track()                       # playing Q1
+        queue.set_shuffle(True)
+        order = list(queue)
+        self.assertEqual(order[:2], songs[:2])   # played songs stay put
+        self.assertIs(queue.now_playing(), songs[1])
+        self.assertCountEqual(order[2:], songs[2:])
+        self.assertNotEqual(order[2:], songs[2:])
+        self.assertEqual(queue.get_length(), 10)
+        # links still work in both directions after shuffling
+        backward = []
+        node = queue.tail
+        while node is not None:
+            backward.append(node.data)
+            node = node.previous
+        self.assertEqual(backward, order[::-1])
+
+    def test_shuffle_with_nothing_playing(self):
+        queue, songs = self.make_queue()
+        self.assertEqual(queue.shuffle_upcoming(), 10)
+        self.assertCountEqual(list(queue), songs)
+
+    def test_add_in_shuffle_mode_goes_after_current(self):
+        queue, songs = self.make_queue(seed=11)
+        queue.next_track()
+        queue.set_shuffle(True)
+        for i in range(20):
+            new = song(f"N{i}")
+            queue.add(new)
+            titles = list(queue)
+            self.assertIs(titles[0], songs[0])   # never before the current song
+            self.assertIn(new, titles)
+        self.assertEqual(queue.get_length(), 30)
+        self.assertIs(queue.tail, queue.tail.previous.next)
+
+    def test_shuffle_off_keeps_order(self):
+        queue, _ = self.make_queue()
+        queue.set_shuffle(True)
+        order = list(queue)
+        queue.set_shuffle(False)
+        self.assertEqual(list(queue), order)
+        extra = song("Last")
+        queue.add(extra)
+        self.assertIs(queue.tail.data, extra)
+
+    def test_empty_queue_shuffle(self):
+        queue = PlaybackQueue()
+        queue.set_shuffle(True)
+        self.assertTrue(queue.is_empty())
+        queue.add(song("Only"))
+        self.assertEqual(queue.get_length(), 1)
 
 
 if __name__ == "__main__":
